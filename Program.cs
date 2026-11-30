@@ -23,4 +23,27 @@ int aktivMagasPontszamuak = lista
 
 Console.WriteLine($"Aktív, legalább 2500 pontos játékosok száma: {aktivMagasPontszamuak}");
 
+var osszejatek = lista.Select(x => x.Jatek).Distinct();
 
+
+Console.WriteLine($"Versenyben szereplő játékok:  {string.Join(", ",osszejatek)}");
+
+
+
+var topharom = lista.OrderByDescending(x => x.Pontszam).Take(3);
+
+Console.WriteLine($"Top 3 ranglista (pontszám szerint):");
+foreach(var j in topharom)
+{
+    Console.WriteLine(j.ToString());
+}
+
+int osszesgyozelem = lista.Sum(x => x.Gyozelmek);
+Console.WriteLine($"Összes győzelem a bajnokságban:{osszesgyozelem} db");
+
+
+double atlagpont = lista.Average(x => x.Pontszam);
+
+
+
+Console.WriteLine($"Átlagos pontszám: {atlagpont:F1}");
